@@ -37,3 +37,10 @@ Nếu máy của bạn có cấu hình khiêm tốn hoặc cảm thấy hình n�
 * **Ưu tiên hiệu ứng siêu nhẹ:** Chọn **Đồng hồ (`Clock`)**, **Sóng biển (`Waves`)**, hoặc **Đom đóm (`Firefly`)** (ít hạt đồ họa hơn so với *Bay trong vũ trụ* hay *Mạng lưới hạt*).
 * **Dùng video chuẩn HD / Full HD:** Nếu tự thêm video cá nhân, nên chọn độ phân giải `720p` hoặc `1080p` (tránh video 2K/4K).
 * **Ẩn cửa sổ điều khiển:** Luôn bấm nút **`X`** để thu nhỏ bảng điều khiển xuống khay hệ thống (System Tray) sau khi chọn xong hình nền nhằm tiết kiệm tối đa RAM.
+## 🗺️ Lộ trình phát triển (Roadmap)
+* [x] **Windows (v2.0.0 Stable):** Hoàn thiện chạy ngầm System Tray, tự khởi động cùng Windows, tối ưu 0% CPU/GPU.
+* [ ] **macOS (`.dmg` / `.app`):** Đang nghiên cứu tích hợp lớp hình nền Desktop thông qua Cocoa API (`pyobjc`).
+* [ ] **Linux (`.AppImage`):** Hỗ trợ môi trường X11/Wayland bằng WebKit2GTK.
+* [ ] **Android (`.apk`):** Chuyển đổi lõi hiệu ứng Canvas sang `WallpaperService` nhẹ cho điện thoại.
+* [ ] **iOS (`.ipa`):** Phiên bản chế độ màn hình chờ / xuất Live Wallpaper.
+
