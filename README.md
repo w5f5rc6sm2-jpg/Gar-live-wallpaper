@@ -40,7 +40,7 @@ Nếu máy của bạn có cấu hình khiêm tốn hoặc cảm thấy hình n�
 ## 🗺️ Lộ trình phát triển (Roadmap)
 * [x] **Windows (v2.0.0 Stable):** Hoàn thiện chạy ngầm System Tray, tự khởi động cùng Windows, tối ưu 0% CPU/GPU.
 * [x] **macOS (`.dmg` / `.app`):** Đang nghiên cứu tích hợp lớp hình nền Desktop thông qua Cocoa API (`pyobjc`).
-* [ ] **Linux (`.AppImage`):** Hỗ trợ môi trường X11/Wayland bằng WebKit2GTK.
+* [x] **Linux (`.AppImage`):** Hỗ trợ môi trường X11/Wayland bằng WebKit2GTK.
 * [ ] **Android (`.apk`):** Chuyển đổi lõi hiệu ứng Canvas sang `WallpaperService` nhẹ cho điện thoại.
 * [ ] **iOS (`.ipa`):** Phiên bản chế độ màn hình chờ / xuất Live Wallpaper.
 
