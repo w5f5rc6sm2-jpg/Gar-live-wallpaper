@@ -1,11 +1,4 @@
-import os
-import sys
-import json
-import html
-import time
-import ctypes
-import threading
-import traceback
+import os, sys, json, html, time, ctypes, threading, traceback, winreg
 from ctypes import wintypes as W
 from pathlib import Path
 import pystray
@@ -15,23 +8,14 @@ DATA = Path.home() / ".hinhnen"
 DATA.mkdir(exist_ok=True)
 CFG, LOG = DATA / "config.json", DATA / "loi.txt"
 
-
 def report(text):
     print(text)
     with open(LOG, "a", encoding="utf-8") as f:
-        f.write(
-            f"--- {
-                time.ctime()} | Python {
-                sys.version} | Windows {
-                sys.getwindowsversion().build}\n{text}\n")
-    ctypes.windll.user32.MessageBoxW(
-        None, text[-1500:], "Lỗi Kho Hình Nền", 0x10)
+        f.write(f"--- {time.ctime()} | Python {sys.version} | Windows {sys.getwindowsversion().build}\n{text}\n")
+    ctypes.windll.user32.MessageBoxW(None, text[-1500:], "Lỗi Kho Hình Nền", 0x10)
 
-
-sys.excepthook = lambda t, v, tb: report(
-    "".join(traceback.format_exception(t, v, tb)))
-threading.excepthook = lambda a: sys.excepthook(
-    a.exc_type, a.exc_value, a.exc_traceback)
+sys.excepthook = lambda t, v, tb: report("".join(traceback.format_exception(t, v, tb)))
+threading.excepthook = lambda a: sys.excepthook(a.exc_type, a.exc_value, a.exc_traceback)
 
 os.environ["WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"] = "--disable-features=CalculateNativeWinOcclusion"
 try:
@@ -111,20 +95,22 @@ nav{width:200px;padding:16px;background:#181818;display:flex;flex-direction:colu
 main{flex:1;padding:16px;overflow:auto}
 header{display:flex;justify-content:space-between;align-items:center}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:14px}
-.card{position:relative;background:#2b2b2b;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer}
+.card{position:relative;background:#2b2b2b;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;transition:.15s}
 .card:hover{border-color:#555}.card.on{border-color:#4cc2ff}
 canvas,.icon{width:100%;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;font-size:48px}
 .name{padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .del{position:absolute;top:6px;right:6px;width:28px;padding:3px;background:#000a}
-input,select,button{width:100%;padding:8px;background:#333;color:#eee;border:0;border-radius:5px;cursor:pointer}
+input,select,button{width:100%;padding:8px;background:#333;color:#eee;border:0;border-radius:5px;cursor:pointer;transition:.15s}
+button:hover{background:#444}
 #plus{width:44px;height:44px;font-size:26px;padding:0;background:#4cc2ff;color:#000;border-radius:50%}
 dialog{width:380px;background:#2b2b2b;color:#eee;border:1px solid #555;border-radius:10px}
 dialog>*{margin:6px 0}dialog::backdrop{background:#0009}
 </style>
 <nav><h3>🖼️ Kho hình nền</h3><input id=q placeholder="Tìm kiếm...">
-<label>Tốc độ<input type=range id=sp min=.2 max=3 step=.1 value=1></label>
+<label>Tốc độ: <b id=spv>1.0x</b><input type=range id=sp min=.2 max=3 step=.1 value=1></label>
 <label>FPS<select id=fps><option>15<option selected>30<option>60</select></label>
-<button id=off>Tắt hình nền</button></nav>
+<button id=off>Tắt hình nền</button>
+<button id=boot>Khởi động cùng Win: Tắt</button></nav>
 <main><header><b>Thư viện</b><button id=plus title="Thêm hình nền">+</button></header><div id=grid></div></main>
 <dialog id=dlg><h3>Thêm hình nền</h3>
 <button id=pick>📁 Chọn file (video, GIF, ảnh, HTML)</button>
@@ -161,12 +147,15 @@ async function added(list){if(!list)return;items=list;dlg.close();url.value='';q
 plus.onclick=()=>dlg.showModal();cancel.onclick=()=>dlg.close();
 pick.onclick=async()=>added(await api().add_file());
 addurl.onclick=async()=>{if(url.value.trim())added(await api().add_url(url.value.trim()))};
-q.oninput=filter;sp.onchange=fps.onchange=send;
+q.oninput=filter;
+sp.oninput=()=>{spv.textContent=(+sp.value).toFixed(1)+'x'};
+sp.onchange=fps.onchange=send;
+boot.onclick=async()=>{boot.textContent='Khởi động cùng Win: '+(await api().toggle_boot()?'Bật':'Tắt')};
 off.onclick=()=>{mark(null);api().stop()};
 addEventListener('pywebviewready',async()=>{const k=await api().load();items=k.items;
- const l=k.last;if(l){sp.value=l.speed;fps.value=l.fps;cur=l.id}render();send()});
+ const l=k.last;if(l){sp.value=l.speed;spv.textContent=(+l.speed).toFixed(1)+'x';fps.value=l.fps;cur=l.id}
+ boot.textContent='Khởi động cùng Win: '+(k.boot?'Bật':'Tắt');render();send()});
 </script>"""
-
 # ================= WINDOWS API =================
 u = ctypes.windll.user32
 u.SetProcessDPIAware()
@@ -210,17 +199,23 @@ def attach(h):
     w, ht = u.GetSystemMetrics(78), u.GetSystemMetrics(79)
     SetPos(h, defview, 0, 0, w, ht, 0x10 if defview else 0x14)
 
-TYPES = {".mp4": "video", ".webm": "video", ".gif": "image", ".png": "image", ".jpg": "image", ".jpeg": "image", ".webp": "image", ".html": "html", ".htm": "html"}
+# ================= XỬ LÝ =================
+TYPES = {".mp4": "video", ".webm": "video", ".gif": "image", ".png": "image", ".jpg": "image",
+         ".jpeg": "image", ".webp": "image", ".html": "html", ".htm": "html"}
 hwnd, count, tray_icon = None, 0, None
 ready, done = threading.Event(), threading.Event()
 
 def read():
-    try: c = json.loads(CFG.read_text("utf-8"))
-    except Exception: c = {}
-    if not isinstance(c.get("items"), list): c = {"items": [], "last": None}
+    try:
+        c = json.loads(CFG.read_text("utf-8"))
+    except Exception:
+        c = {}
+    if not isinstance(c.get("items"), list):
+        c = {"items": [], "last": None}
     return c
 
-def save(c): CFG.write_text(json.dumps(c, ensure_ascii=False), "utf-8")
+def save(c):
+    CFG.write_text(json.dumps(c, ensure_ascii=False), "utf-8")
 
 def add(kind, name, src):
     c = read()
@@ -236,19 +231,50 @@ def page(text):
     return f.as_uri()
 
 class Api:
-    def load(self): return read()
+    def load(self):
+        d = read()
+        d["boot"] = self._boot_get()
+        return d
+
+    def _boot_get(self):
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Run", 0, winreg.KEY_READ) as k:
+                winreg.QueryValueEx(k, "GarLiveWallpaper")
+                return True
+        except Exception:
+            return False
+
+    def toggle_boot(self):
+        on = not self._boot_get()
+        exe = f'"{sys.executable}"' if getattr(sys, "frozen", False) else f'"{sys.executable}" "{Path(__file__).resolve()}"'
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Run", 0, winreg.KEY_SET_VALUE) as k:
+            if on:
+                winreg.SetValueEx(k, "GarLiveWallpaper", 0, winreg.REG_SZ, exe)
+            else:
+                try:
+                    winreg.DeleteValue(k, "GarLiveWallpaper")
+                except Exception:
+                    pass
+        return on
+
     def add_file(self):
         kind = webview.FileDialog.OPEN if hasattr(webview, "FileDialog") else webview.OPEN_DIALOG
         exts = ";".join("*" + e for e in TYPES)
         got = ui.create_file_dialog(kind, file_types=(f"Wallpaper ({exts})",))
-        if not got: return None
+        if not got:
+            return None
         p = Path(got[0])
-        if p.suffix.lower() not in TYPES: return None
+        if p.suffix.lower() not in TYPES:
+            return None
         return add(TYPES[p.suffix.lower()], p.stem, str(p))
+
     def add_url(self, link):
-        if "://" not in link: link = "https://" + link
-        if not link.startswith(("http://", "https://")): return None
+        if "://" not in link:
+            link = "https://" + link
+        if not link.startswith(("http://", "https://")):
+            return None
         return add("url", link.split("://")[1].strip("/"), link)
+
     def remove(self, id):
         c = read()
         c["items"] = [i for i in c["items"] if i["id"] != id]
@@ -257,23 +283,30 @@ class Api:
             self._hide()
         save(c)
         return c["items"]
+
     def apply(self, id, speed, fps):
         if not ready.wait(15) or not hwnd:
-            return f"Chua gan duoc hinh nen. Xem file loi: {LOG}"
+            return f"Chưa gắn được hình nền. Xem file lỗi: {LOG}"
         try:
             c = read()
             item = next((i for i in c["items"] if i["id"] == id), None)
             if item is None:
-                url = page(CANVAS.replace("__LIB__", LIB_JS).replace("__ID__", json.dumps(id)).replace("__FPS__", str(int(fps))).replace("__SPEED__", str(float(speed))))
+                url = page(CANVAS.replace("__LIB__", LIB_JS).replace("__ID__", json.dumps(id))
+                           .replace("__FPS__", str(int(fps))).replace("__SPEED__", str(float(speed))))
             elif item["type"] == "url":
                 url = item["src"]
             else:
                 p = Path(item["src"])
-                if not p.exists(): return "Khong tim thay file."
+                if not p.exists():
+                    return "Không tìm thấy file, có thể bạn đã đổi chỗ nó."
                 src = html.escape(p.as_uri())
-                if item["type"] == "html": url = p.as_uri()
-                elif item["type"] == "image": url = page(MEDIA + f'<img src="{src}">')
-                else: url = page(MEDIA + f'<video src="{src}" autoplay muted loop playsinline></video><script>document.querySelector("video").playbackRate={float(speed)}</script>')
+                if item["type"] == "html":
+                    url = p.as_uri()
+                elif item["type"] == "image":
+                    url = page(MEDIA + f'<img src="{src}">')
+                else:
+                    url = page(MEDIA + f'<video src="{src}" autoplay muted loop playsinline></video>'
+                               f'<script>document.querySelector("video").playbackRate={float(speed)}</script>')
             wall.load_url(url)
             Show(hwnd, 8)
             c["last"] = {"id": id, "speed": speed, "fps": fps}
@@ -281,57 +314,86 @@ class Api:
         except Exception as e:
             report(traceback.format_exc())
             return str(e)
+
     def _hide(self):
         wall.load_html(BLACK)
-        if hwnd: Show(hwnd, 0)
+        if hwnd:
+            Show(hwnd, 0)
+
     def stop(self):
         self._hide()
-        c = read(); c["last"] = None; save(c)
+        c = read()
+        c["last"] = None
+        save(c)
 
 def fullscreen():
     h = Fore()
-    if not h: return False
-    name = ctypes.create_unicode_buffer(64); Class(h, name, 64)
-    if name.value in ("Progman", "WorkerW"): return False
-    r = W.RECT(); Rect(h, ctypes.byref(r))
+    if not h:
+        return False
+    name = ctypes.create_unicode_buffer(64)
+    Class(h, name, 64)
+    if name.value in ("Progman", "WorkerW"):
+        return False
+    r = W.RECT()
+    Rect(h, ctypes.byref(r))
     return r.right - r.left >= u.GetSystemMetrics(0) and r.bottom - r.top >= u.GetSystemMetrics(1)
 
-import pystray
-from PIL import Image, ImageDraw
+# ================= SYSTEM TRAY =================
 def make_img():
-    img = Image.new("RGBA", (64, 64), (24, 24, 24, 255)); d = ImageDraw.Draw(img)
+    img = Image.new("RGBA", (64, 64), (24, 24, 24, 255))
+    d = ImageDraw.Draw(img)
     d.rounded_rectangle((4, 4, 60, 60), radius=14, fill=(76, 194, 255, 255))
     d.polygon([(14, 48), (28, 28), (38, 40), (46, 30), (54, 48)], fill=(18, 24, 38, 255))
-    d.ellipse((38, 14, 50, 26), fill=(255, 255, 255, 255)); return img
-def show_ui(i=None, it=None): ui.show(); ui.restore()
-def quit_app(i=None, it=None):
+    d.ellipse((38, 14, 50, 26), fill=(255, 255, 255, 255))
+    return img
+
+def show_ui(icon=None, item=None):
+    ui.show()
+    ui.restore()
+
+def quit_app(icon=None, item=None):
     done.set()
-    if tray_icon: tray_icon.stop()
-    if hwnd: Show(hwnd, 0)
+    if tray_icon:
+        tray_icon.stop()
+    if hwnd:
+        Show(hwnd, 0)
     os._exit(0)
+
 def start_tray():
     global tray_icon
-    tray_icon = pystray.Icon("KhoHinhNen", make_img(), "Kho Hinh Nen", pystray.Menu(pystray.MenuItem("Mo Kho Hinh Nen", show_ui, default=True), pystray.MenuItem("Thoat han", quit_app)))
+    menu = pystray.Menu(
+        pystray.MenuItem("Mở Kho Hình Nền", show_ui, default=True),
+        pystray.MenuItem("Thoát hẳn", quit_app)
+    )
+    tray_icon = pystray.Icon("KhoHinhNen", make_img(), "Kho Hình Nền", menu)
     tray_icon.run()
-def on_closing(): ui.hide(); return False
+
+def on_closing():
+    ui.hide()
+    return False
 
 def setup():
     global hwnd
     threading.Thread(target=start_tray, daemon=True).start()
     try:
-        if not wall.events.loaded.wait(20): raise RuntimeError("Cua so hinh nen khong tai duoc.")
+        if not wall.events.loaded.wait(20):
+            raise RuntimeError("Cửa sổ hình nền không tải được.")
         h = Find(None, "HN_WALL")
-        if not h: raise RuntimeError("Khong tim thay cua so hinh nen.")
+        if not h:
+            raise RuntimeError("Không tìm thấy cửa sổ hình nền.")
         attach(h)
         hwnd = h
     finally:
         ready.set()
     while not done.wait(2):
         p = str(fullscreen()).lower()
-        try: wall.evaluate_js(f"window.paused={p};document.querySelectorAll('video').forEach(v=>window.paused?v.pause():v.play())")
-        except Exception: pass
+        try:
+            wall.evaluate_js(f"window.paused={p};document.querySelectorAll('video')"
+                             ".forEach(v=>window.paused?v.pause():v.play())")
+        except Exception:
+            pass
 
 wall = webview.create_window("HN_WALL", html=BLACK, frameless=True)
-ui = webview.create_window("Kho Hinh Nen", html=UI.replace("__LIB__", LIB_JS), js_api=Api(), width=1000, height=650)
+ui = webview.create_window("Kho Hình Nền", html=UI.replace("__LIB__", LIB_JS), js_api=Api(), width=1000, height=650)
 ui.events.closing += on_closing
 webview.start(setup)
