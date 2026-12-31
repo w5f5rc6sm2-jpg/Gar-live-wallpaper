@@ -1,6 +1,6 @@
 # 🖼️ Gar Live Wallpaper
 
-Ứng dụng hình nền động siêu nhẹ, tối ưu tài nguyên dành cho **Windows 10 / Windows 11**.
+Ứng dụng hình nền động siêu nhẹ, tối ưu tài nguyên dành cho **Windows 10 / Windows 11/linux/ubuntu/macos**.
 
 ## ✨ Tính năng nổi bật
 * **Siêu tiết kiệm tài nguyên:** Tiêu thụ gần như **0% CPU/GPU** khi chạy nền, ít tốn RAM.
