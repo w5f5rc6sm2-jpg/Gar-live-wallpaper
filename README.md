@@ -37,3 +37,10 @@ Nếu máy của bạn có cấu hình khiêm tốn hoặc cảm thấy hình n�
 * **Ưu tiên hiệu ứng siêu nhẹ:** Chọn **Đồng hồ (`Clock`)**, **Sóng biển (`Waves`)**, hoặc **Đom đóm (`Firefly`)** (ít hạt đồ họa hơn so với *Bay trong vũ trụ* hay *Mạng lưới hạt*).
 * **Dùng video chuẩn HD / Full HD:** Nếu tự thêm video cá nhân, nên chọn độ phân giải `720p` hoặc `1080p` (tránh video 2K/4K).
 * **Ẩn cửa sổ điều khiển:** Luôn bấm nút **`X`** để thu nhỏ bảng điều khiển xuống khay hệ thống (System Tray) sau khi chọn xong hình nền nhằm tiết kiệm tối đa RAM.
+## ⚡ Mẹo tối ưu cho máy cấu hình yếu (RAM 4GB / GPU tích hợp)
+Nếu máy của bạn có cấu hình khiêm tốn hoặc cảm thấy hình nền chưa đủ mượt, hãy áp dụng nhanh các thiết lập sau:
+* **Giảm mức FPS xuống `15` hoặc `30`:** Giúp giảm tải đáng kể cho CPU và GPU tích hợp mà hình nền vẫn trôi mượt mắt.
+* **Kéo thanh Tốc độ về `0.5x` – `0.8x`:** Chuyển động chậm rãi giúp mắt không thấy cảm giác khựng khung hình khi chạy ở mức 15 FPS.
+* **Ưu tiên hiệu ứng siêu nhẹ:** Chọn **Đồng hồ (`Clock`)**, **Sóng biển (`Waves`)**, hoặc **Đom đóm (`Firefly`)** (ít hạt đồ họa hơn so với *Bay trong vũ trụ* hay *Mạng lưới hạt*).
+* **Dùng video chuẩn HD / Full HD:** Nếu tự thêm video cá nhân, nên chọn độ phân giải `720p` hoặc `1080p` (tránh video 2K/4K).
+* **Ẩn cửa sổ điều khiển:** Luôn bấm nút **`X`** để thu nhỏ bảng điều khiển xuống khay hệ thống (System Tray) sau khi chọn xong hình nền nhằm tiết kiệm tối đa RAM.
