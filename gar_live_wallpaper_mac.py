@@ -137,3 +137,145 @@ off.onclick=()=>{mark(null);api().stop()};
 addEventListener('pywebviewready',async()=>{const k=await api().load();items=k.items;
  const l=k.last;if(l){sp.value=l.speed;spv.textContent=(+l.speed).toFixed(1)+'x';fps.value=l.fps;cur=l.id}render();send()});
 </script>"""
+TYPES = {".mp4": "video", ".webm": "video", ".gif": "image", ".png": "image", ".jpg": "image",
+         ".jpeg": "image", ".webp": "image", ".html": "html", ".htm": "html"}
+count, tray_icon = 0, None
+done = threading.Event()
+
+def read():
+    try:
+        c = json.loads(CFG.read_text("utf-8"))
+    except Exception:
+        c = {}
+    if not isinstance(c.get("items"), list):
+        c = {"items": [], "last": None}
+    return c
+
+def save(c):
+    CFG.write_text(json.dumps(c, ensure_ascii=False), "utf-8")
+
+def add(kind, name, src):
+    c = read()
+    c["items"].insert(0, {"id": f"u{time.time_ns()}", "type": kind, "name": name, "src": src})
+    save(c)
+    return c["items"]
+
+def page(text):
+    global count
+    count += 1
+    f = DATA / f"view{count % 2}.html"
+    f.write_text(text, "utf-8")
+    return f.as_uri()
+
+class Api:
+    def load(self):
+        return read()
+
+    def add_file(self):
+        kind = webview.FileDialog.OPEN if hasattr(webview, "FileDialog") else webview.OPEN_DIALOG
+        exts = ";".join("*" + e for e in TYPES)
+        got = ui.create_file_dialog(kind, file_types=(f"Wallpaper ({exts})",))
+        if not got:
+            return None
+        p = Path(got[0])
+        return add(TYPES[p.suffix.lower()], p.stem, str(p)) if p.suffix.lower() in TYPES else None
+
+    def add_url(self, link):
+        if "://" not in link:
+            link = "https://" + link
+        return add("url", link.split("://")[1].strip("/"), link) if link.startswith(("http://", "https://")) else None
+
+    def remove(self, id):
+        c = read()
+        c["items"] = [i for i in c["items"] if i["id"] != id]
+        if c.get("last") and c["last"]["id"] == id:
+            c["last"] = None
+            wall.load_html(BLACK)
+            wall.hide()
+        save(c)
+        return c["items"]
+
+    def apply(self, id, speed, fps):
+        try:
+            c = read()
+            item = next((i for i in c["items"] if i["id"] == id), None)
+            if item is None:
+                url = page(CANVAS.replace("__LIB__", LIB_JS).replace("__ID__", json.dumps(id))
+                           .replace("__FPS__", str(int(fps))).replace("__SPEED__", str(float(speed))))
+            elif item["type"] == "url":
+                url = item["src"]
+            else:
+                p = Path(item["src"])
+                if not p.exists():
+                    return "Không tìm thấy file."
+                src = html.escape(p.as_uri())
+                if item["type"] == "html":
+                    url = p.as_uri()
+                elif item["type"] == "image":
+                    url = page(MEDIA + f'<img src="{src}">')
+                else:
+                    url = page(MEDIA + f'<video src="{src}" autoplay muted loop playsinline></video>'
+                               f'<script>document.querySelector("video").playbackRate={float(speed)}</script>')
+            wall.load_url(url)
+            wall.show()
+            c["last"] = {"id": id, "speed": speed, "fps": fps}
+            save(c)
+        except Exception as e:
+            return str(e)
+
+    def stop(self):
+        wall.load_html(BLACK)
+        wall.hide()
+        c = read()
+        c["last"] = None
+        save(c)
+
+def attach_macos():
+    time.sleep(0.5)
+    for win in NSApp.windows():
+        if win.title() == "HN_WALL":
+            win.setLevel_(kCGDesktopWindowLevel)
+            win.setIgnoresMouseEvents_(True)
+            win.setCollectionBehavior_(NSWindowCollectionBehaviorCanJoinAllSpaces | NSWindowCollectionBehaviorStationary)
+            screen = win.screen().frame()
+            win.setFrame_display_(screen, True)
+
+def make_img():
+    img = Image.new("RGBA", (64, 64), (24, 24, 24, 255))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle((4, 4, 60, 60), radius=14, fill=(76, 194, 255, 255))
+    d.polygon([(14, 48), (28, 28), (38, 40), (46, 30), (54, 48)], fill=(18, 24, 38, 255))
+    d.ellipse((38, 14, 50, 26), fill=(255, 255, 255, 255))
+    return img
+
+def show_ui(icon=None, item=None):
+    ui.show()
+    ui.restore()
+
+def quit_app(icon=None, item=None):
+    done.set()
+    if tray_icon:
+        tray_icon.stop()
+    os._exit(0)
+
+def start_tray():
+    global tray_icon
+    menu = pystray.Menu(
+        pystray.MenuItem("Mở Kho Hình Nền", show_ui),
+        pystray.MenuItem("Thoát hẳn", quit_app)
+    )
+    tray_icon = pystray.Icon("KhoHinhNen", make_img(), "Kho Hình Nền", menu)
+    tray_icon.run()
+
+def on_closing():
+    ui.hide()
+    return False
+
+def setup():
+    threading.Thread(target=start_tray, daemon=True).start()
+    attach_macos()
+
+wall = webview.create_window("HN_WALL", html=BLACK, frameless=True)
+ui = webview.create_window("Kho Hình Nền", html=UI.replace("__LIB__", LIB_JS), js_api=Api(), width=1000, height=650)
+ui.events.closing += on_closing
+webview.start(setup)
