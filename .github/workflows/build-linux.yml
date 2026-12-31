@@ -10,16 +10,15 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y python3-pip python3-gi python3-gi-cairo gir1.2-gtk-3.0 gir1.2-webkit2-4.1 python3-pil wget
-          pip3 install --upgrade pip
           pip3 install pywebview pystray pyinstaller
-          pyinstaller --noconfirm --onefile --windowed --name "Gar-Live-Wallpaper" gar_live_wallpaper_linux.py
+          pyinstaller --noconfirm --onefile --windowed --hidden-import=gi --hidden-import=pystray --hidden-import=PIL --name "Gar-Live-Wallpaper" gar_live_wallpaper_linux.py
           mkdir -p AppDir/usr/bin
           cp dist/Gar-Live-Wallpaper AppDir/usr/bin/
           printf '#!/bin/bash\nexec "$APPDIR/usr/bin/Gar-Live-Wallpaper" "$@"\n' > AppDir/AppRun
           chmod +x AppDir/AppRun
           printf '[Desktop Entry]\nName=Gar Live Wallpaper\nExec=Gar-Live-Wallpaper\nIcon=gar-live-wallpaper\nType=Application\nCategories=Utility;\n' > AppDir/gar-live-wallpaper.desktop
           python3 -c "from PIL import Image; Image.new('RGBA',(128,128),(76,194,255,255)).save('AppDir/gar-live-wallpaper.png')"
-          wget -q https://github.com
+          wget -O appimagetool-x86_64.AppImage "https://github.com"
           chmod +x appimagetool-x86_64.AppImage
           ARCH=x86_64 ./appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir "Gar-Live-Wallpaper-Linux-x86_64.AppImage"
       - uses: actions/upload-artifact@v4
