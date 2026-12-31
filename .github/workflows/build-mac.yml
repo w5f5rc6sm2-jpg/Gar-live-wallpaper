@@ -1,0 +1,23 @@
+name: Build macOS DMG
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build .app and .dmg
+        run: |
+          pip install pywebview pystray pillow pyobjc-framework-Cocoa pyobjc-framework-Quartz pyinstaller
+          pyinstaller --noconfirm --windowed --name "Gar Live Wallpaper" gar_live_wallpaper_mac.py
+          mkdir -p dmg_folder
+          cp -R "dist/Gar Live Wallpaper.app" dmg_folder/
+          ln -s /Applications dmg_folder/Applications
+          hdiutil create -volname "Gar Live Wallpaper" -srcfolder dmg_folder -ov -format UDZO "Gar-Live-Wallpaper-macOS.dmg"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gar-Live-Wallpaper-macOS-DMG
+          path: Gar-Live-Wallpaper-macOS.dmg
