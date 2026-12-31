@@ -10,14 +10,14 @@ jobs:
         with:
           distribution: 'temurin'
           java-version: '17'
-      - uses: android-actions/setup-android@v3
       - name: Build APK
         run: |
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses >/dev/null 2>&1 || true
+          sudo apt-get update && sudo apt-get install -y gradle
           python3 make_android.py
-          gradle wrapper --gradle-version 8.5
-          ./gradlew assembleDebug
+          gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: Gar-Live-Wallpaper-Android-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
