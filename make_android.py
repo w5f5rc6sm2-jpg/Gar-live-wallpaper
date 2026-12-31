@@ -84,36 +84,5 @@ open("app/src/main/assets/lib.js", "w", encoding="utf-8").write(lib_js)
 
 wall_html = '\x3cmeta charset=utf-8>\x3cbody style="margin:0;overflow:hidden;background:#000">\x3ccanvas id=cv>\x3c/canvas>\x3cscript src="lib.js">\x3c/script>\x3cscript>const q=new URLSearchParams(location.search),p=player(cv);p.set(q.get("id")||"space");let last=0,fps=+(q.get("fps")||30),sp=+(q.get("sp")||1);const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};onresize=fit;fit();(function loop(now=0){requestAnimationFrame(loop);const el=now-last;if(el<1000/fps-2)return;last=now;p.frame(Math.min(el/1000,.1)*sp)})();\x3c/script>'
 open("app/src/main/assets/wall.html", "w", encoding="utf-8").write(wall_html)
-
 ui_html = '\x3cmeta charset=utf-8>\x3cmeta name=viewport content="width=device-width,initial-scale=1">\x3cstyle>body{margin:0;padding:16px;background:#181818;color:#eee;font:15px sans-serif}.bar{display:flex;gap:10px;margin-bottom:14px;align-items:center}select,input{padding:8px;background:#333;color:#fff;border:0;border-radius:6px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.card{background:#282828;border-radius:10px;overflow:hidden}canvas{width:100%;aspect-ratio:9/16;display:block}.name{padding:8px;text-align:center;font-weight:bold}\x3c/style>\x3ch3>🖼️ Gar Live Wallpaper\x3c/h3>\x3cdiv class=bar>\x3clabel>Tốc độ \x3cb id=sv>1.0x\x3c/b>\x3cinput type=range id=sp min=.2 max=3 step=.1 value=1>\x3c/label>\x3cselect id=fps>\x3coption>15\x3coption selected>30\x3coption>60\x3c/select>\x3c/div>\x3cdiv class=grid id=g>\x3c/div>\x3cscript src="lib.js">\x3c/script>\x3cscript>sp.oninput=()=>sv.textContent=(+sp.value).toFixed(1)+"x";for(const [id,[name]] of Object.entries(LIB)){const d=document.createElement("div");d.className="card";const cv=document.createElement("canvas");cv.width=180;cv.height=320;const n=document.createElement("div");n.className="name";n.textContent=name;d.append(cv,n);g.append(d);const p=player(cv);p.set(id);for(let i=0;i<60;i++)p.frame(1/30);d.onclick=()=>App.apply(id,+sp.value,+fps.value);}\x3c/script>'
 open("app/src/main/assets/ui.html", "w", encoding="utf-8").write(ui_html)
-
----
-
-### Bước 2: Dán đoạn YAML ngắn gọn (23 dòng) vào `.github/workflows/build-android.yml`
-Xóa sạch nội dung cũ trong `.github/workflows/build-android.yml` và dán đúng đoạn này vào rồi bấm **Commit changes**:
-
-```yaml
-name: Build Android APK
-on:
-  workflow_dispatch:
-jobs:
-  build:
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Build APK
-        run: |
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
-          python3 make_android.py
-          gradle wrapper --gradle-version 8.5
-          ./gradlew assembleDebug
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Gar-Live-Wallpaper-Android-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
