@@ -42,7 +42,7 @@ footer a{color:#e2e8f0}
         <p>Windows 10 / 11 (x64)</p>
         <code>gar.live.wallpaper.exe</code>
       </div>
-      <a class="btn" href="https://github.com" download>Tải bản Windows</a>
+      <a class="btn" href="#" download>Tải bản Windows</a>
     </div>
 
     <div class="box">
@@ -51,7 +51,7 @@ footer a{color:#e2e8f0}
         <p>macOS 12 trở lên</p>
         <code>Gar-Live-Wallpaper.dmg</code>
       </div>
-      <a class="btn alt" href="https://github.com" download>Tải bản macOS</a>
+      <a class="btn alt" href="#" download>Tải bản macOS</a>
     </div>
 
     <div class="box">
@@ -60,7 +60,7 @@ footer a{color:#e2e8f0}
         <p>Ubuntu / Debian / Kubuntu</p>
         <code>gar-live-wallpaper-linux.zip</code>
       </div>
-      <a class="btn alt" href="https://github.com" download>Tải bản Linux</a>
+      <a class="btn alt" href="#" download>Tải bản Linux</a>
     </div>
   </div>
 
@@ -76,9 +76,23 @@ footer a{color:#e2e8f0}
 
   <footer>
     Tác giả: <strong>Garnold</strong> •
-    <a href="https://github.com" target="_blank">Giấy phép MIT</a> •
-    <a href="https://github.com" target="_blank">Kho tải trên GitHub</a>
+    <a href="#" target="_blank">Giấy phép MIT</a> •
+    <a href="#" target="_blank">Kho tải trên GitHub</a>
   </footer>
 </div>
+
+<script>
+const u = "w5f5rc6sm2-jpg";
+const r = "Gar-live-wallpaper";
+const rel = ["https://github.com", u, r, "releases/download/v2.0.0/"].join("/");
+const btns = document.querySelectorAll("a.btn");
+btns[0].href = rel + "gar.live.wallpaper.exe";
+btns[1].href = rel + "Gar-Live-Wallpaper.dmg";
+btns[2].href = rel + "gar-live-wallpaper-linux.zip";
+
+const links = document.querySelectorAll("footer a");
+links[0].href = ["https://github.com", u, r, "blob/main/LICENSE"].join("/");
+links[1].href = ["https://github.com", u, r, "releases"].join("/");
+</script>
 </body>
 </html>
