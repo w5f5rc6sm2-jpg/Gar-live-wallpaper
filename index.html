@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tải Gar Live Wallpaper</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(30, 41, 59, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 40px 32px;
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+        h1 { font-size: 28px; margin-bottom: 10px; font-weight: 700; }
+        p.desc { color: #94a3b8; font-size: 15px; line-height: 1.5; margin-bottom: 28px; }
+        .main-btn {
+            display: inline-block;
+            width: 100%;
+            padding: 16px 24px;
+            background: #2563eb;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.2s, transform 0.1s;
+            margin-bottom: 20px;
+        }
+        .main-btn:hover { background: #1d4ed8; transform: translateY(-1px); }
+        .other-os { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 18px; }
+        .other-os span { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 12px; }
+        .os-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        .os-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 13px;
+            padding: 8px 14px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: background 0.2s;
+        }
+        .os-links a:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Gar Live Wallpaper</h1>
+    <p class="desc">Ứng dụng hình nền động nhẹ, mượt mà cho máy tính của bạn.</p>
+
+    <!-- Nút tải chính tự nhận diện hệ điều hành -->
+    <a id="primary-download" class="main-btn" href="#" download>
+        📥 Đang nhận diện hệ điều hành...
+    </a>
+
+    <!-- Các phiên bản khác -->
+    <div class="other-os">
+        <span>Hoặc chọn trực tiếp phiên bản khác:</span>
+        <div class="os-links">
+            <a id="link-win" href="#" download>Windows (.exe)</a>
+            <a id="link-mac" href="#" download>macOS (.dmg)</a>
+            <a id="link-linux" href="#" download>Linux (.zip)</a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Cấu hình tên user, repo và tên file chuẩn trong mục Releases (latest)
+    const user = "w5f5rc6sm2-jpg";
+    const repo = "Gar-live-wallpaper";
+    const baseUrl = `https://github.com{user}/${repo}/releases/latest/download`;
+
+    // Đổi đúng tên 3 file bạn upload lên mục Releases của GitHub tại đây:
+    const files = {
+        win: `${baseUrl}/Gar-Live-Wallpaper-Windows.exe`,
+        mac: `${baseUrl}/Gar-Live-Wallpaper-macOS.dmg`,
+        linux: `${baseUrl}/Gar-Live-Wallpaper-Linux.zip`
+    };
+
+    document.getElementById("link-win").href = files.win;
+    document.getElementById("link-mac").href = files.mac;
+    document.getElementById("link-linux").href = files.linux;
+
+    const btn = document.getElementById("primary-download");
+    const platform = navigator.userAgent.toLowerCase();
+
+    if (platform.includes("mac")) {
+        btn.href = files.mac;
+        btn.textContent = "📥 Tải cho macOS (.dmg)";
+    } else if (platform.includes("linux")) {
+        btn.href = files.linux;
+        btn.textContent = "📥 Tải cho Linux (.zip)";
+    } else {
+        btn.href = files.win;
+        btn.textContent = "📥 Tải cho Windows (.exe)";
+    }
+</script>
+
+</body>
+</html>
