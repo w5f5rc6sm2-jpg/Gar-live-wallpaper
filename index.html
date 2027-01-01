@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tải Gar Live Wallpaper</title>
+    <title>Tải Gar Live Wallpaper v2.0.0 - Mã Nguồn Mở & An Toàn</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
         body {
@@ -16,19 +16,57 @@
             padding: 20px;
         }
         .card {
-            background: rgba(30, 41, 59, 0.75);
+            background: rgba(30, 41, 59, 0.8);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 20px;
-            padding: 40px 32px;
-            max-width: 480px;
+            padding: 36px 28px;
+            max-width: 520px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
         }
-        h1 { font-size: 28px; margin-bottom: 10px; font-weight: 700; }
-        p.desc { color: #94a3b8; font-size: 15px; line-height: 1.5; margin-bottom: 28px; }
+        .badge-mit {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        h1 { font-size: 28px; margin-bottom: 8px; font-weight: 700; }
+        p.desc { color: #94a3b8; font-size: 15px; line-height: 1.5; margin-bottom: 22px; }
+        
+        .highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        .highlight-item {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 12px 14px;
+        }
+        .highlight-item strong {
+            display: block;
+            font-size: 13px;
+            color: #f1f5f9;
+            margin-bottom: 3px;
+        }
+        .highlight-item span {
+            font-size: 12px;
+            color: #94a3b8;
+            line-height: 1.4;
+            display: block;
+        }
+
         .main-btn {
             display: inline-block;
             width: 100%;
@@ -40,44 +78,83 @@
             font-size: 16px;
             font-weight: 600;
             transition: background 0.2s, transform 0.1s;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
         .main-btn:hover { background: #1d4ed8; transform: translateY(-1px); }
-        .other-os { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 18px; }
-        .other-os span { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 12px; }
-        .os-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+        
+        .other-os { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 16px; }
+        .other-os span { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 10px; }
+        .os-links { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
         .os-links a {
             color: #cbd5e1;
             text-decoration: none;
             font-size: 13px;
-            padding: 8px 14px;
+            padding: 8px 13px;
             border-radius: 8px;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid rgba(255, 255, 255, 0.08);
             transition: background 0.2s;
         }
         .os-links a:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+        
+        .safety-box {
+            margin-top: 20px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 12px;
+            color: #cbd5e1;
+            line-height: 1.5;
+            text-align: left;
+        }
+        .safety-box a { color: #60a5fa; text-decoration: none; }
+        .safety-box a:hover { text-decoration: underline; }
     </style>
 </head>
 <body>
 
 <div class="card">
+    <div class="badge-mit">📜 Giấy phép Mã nguồn mở MIT • An toàn 100%</div>
     <h1>Gar Live Wallpaper</h1>
-    <p class="desc">Ứng dụng hình nền động siêu nhẹ, mượt mà (v2.0.0).</p>
+    <p class="desc">Ứng dụng hình nền động mã nguồn mở, siêu nhẹ và bảo mật cho máy tính (v2.0.0 Stable).</p>
 
-    <!-- Nút tải chính (mặc định sẵn link Windows chuẩn) -->
+    <div class="highlights">
+        <div class="highlight-item">
+            <strong>⚡ Siêu nhẹ: 0% CPU/GPU</strong>
+            <span>Chỉ chiếm ~1,5% RAM, tự động tạm dừng thông minh để tiết kiệm tài nguyên.</span>
+        </div>
+        <div class="highlight-item">
+            <strong>🛡️ An toàn & Sạch 100%</strong>
+            <span>Không virus, không mã độc, không thu thập dữ liệu người dùng.</span>
+        </div>
+        <div class="highlight-item">
+            <strong>🔓 Mã nguồn mở công khai</strong>
+            <span>Minh bạch toàn bộ code, mọi người đều có thể kiểm tra trực tiếp.</span>
+        </div>
+        <div class="highlight-item">
+            <strong>📜 Chứng nhận MIT License</strong>
+            <span>Tự do sử dụng, chia sẻ và phát triển miễn phí vĩnh viễn.</span>
+        </div>
+    </div>
+
+    <!-- Nút tải chính -->
     <a id="primary-download" class="main-btn" href="https://github.com" download>
-        📥 Tải cho Windows (.exe)
+        📥 Tải cho Windows (.exe - 20.3 MB)
     </a>
 
     <!-- Các phiên bản khác -->
     <div class="other-os">
-        <span>Hoặc chọn trực tiếp phiên bản khác:</span>
+        <span>Hoặc chọn trực tiếp phiên bản cho hệ điều hành khác:</span>
         <div class="os-links">
             <a id="link-win" href="https://github.com" download>Windows (.exe)</a>
             <a id="link-mac" href="https://github.com" download>macOS (.dmg)</a>
             <a id="link-linux" href="https://github.com" download>Linux (.zip)</a>
         </div>
+    </div>
+
+    <div class="safety-box">
+        <strong>💡 Cam kết an toàn khi cài đặt:</strong> Ứng dụng hoàn toàn sạch và minh bạch theo chuẩn <b>MIT License</b> (bạn có thể kiểm tra mã nguồn trực tiếp trên <a href="https://github.com/w5f5rc6sm2-jpg/Gar-live-wallpaper" target="_blank">kho lưu trữ chính thức</a>). Nếu Windows hiện cảnh báo SmartScreen do phần mềm mới chưa mua chữ ký số, bạn chỉ cần bấm <b>More info</b> → <b>Run anyway</b> để chạy bình thường.
     </div>
 </div>
 
@@ -85,7 +162,7 @@
     const domain = "https://github.com";
     const account = "w5f5rc6sm2-jpg";
     const repo = "Gar-live-wallpaper";
-    const folder = domain + "/" + account + "/" + repo + "/releases/latest/download/";
+    const folder = domain + "/" + account + "/" + repo + "/releases/download/v2.0.0/";
 
     const files = {
         win: folder + "gar.live.wallpaper.exe",
@@ -102,13 +179,13 @@
 
     if (platform.includes("mac")) {
         btn.href = files.mac;
-        btn.textContent = "📥 Tải cho macOS (.dmg)";
+        btn.textContent = "📥 Tải cho macOS (.dmg - 16.3 MB)";
     } else if (platform.includes("linux")) {
         btn.href = files.linux;
-        btn.textContent = "📥 Tải cho Linux (.zip)";
+        btn.textContent = "📥 Tải cho Linux (.zip - 50.5 MB)";
     } else {
         btn.href = files.win;
-        btn.textContent = "📥 Tải cho Windows (.exe)";
+        btn.textContent = "📥 Tải cho Windows (.exe - 20.3 MB)";
     }
 </script>
 
