@@ -60,6 +60,8 @@ Nếu máy của bạn có cấu hình khiêm tốn hoặc cảm thấy hình n�
 * [x] **Linux (`.AppImage`):** Hỗ trợ môi trường X11/Wayland bằng WebKit2GTK.
 * [ ] **Android (`.apk`):** Chuyển đổi lõi hiệu ứng Canvas sang `WallpaperService` nhẹ cho điện thoại.
 * [ ] **iOS (`.ipa`):** Phiên bản chế độ màn hình chờ / xuất Live Wallpaper.
+* [ ] **Phiên bản v3.0.0 Stable (Dự kiến 01/06/2027):** Nâng cấp trải nghiệm đa nền tảng và bổ sung các tiện ích tùy chỉnh mới.
+
 ## 📥 Tải về và sử dụng
 
 Truy cập mục **Releases** ở cột bên phải trang này để tải phiên bản **Stable** mới nhất tương ứng với hệ điều hành của bạn:
@@ -81,4 +83,6 @@ Truy cập mục **Releases** ở cột bên phải trang này để tải phiê
 1. Tải về file nén dành cho **macOS (`.zip` hoặc `.dmg`)** trong mục Releases và giải nén.
 2. Kéo ứng dụng **Gar Live Wallpaper** vào thư mục **Applications** (hoặc mở trực tiếp).
 3. Nếu macOS hiển thị cảnh báo bảo mật từ nhà phát triển bên ngoài, hãy **chuột phải (hoặc giữ Control + bấm chuột)** vào biểu tượng ứng dụng -> chọn **Open** -> bấm **Open** để xác nhận.
+
+
 
