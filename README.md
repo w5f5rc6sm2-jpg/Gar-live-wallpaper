@@ -5,12 +5,14 @@
 ## 📸 Giao diện & Hiệu năng thực tế
 
 <p align="center">
-  <img width="800" alt="Giao diện Gar Live Wallpaper" src="DÁN_LINK_ẢNH_GIAO_DIỆN_VÀO_ĐÂY" />
+<img width="1365" height="767" alt="image" src="https://github.com/user-attachments/assets/4188cfc6-b44d-48b1-a120-7bbdf59dd0ae" />
+
 </p>
 
 <p align="center">
   <b>Mức tiêu thụ tài nguyên thực tế trên Task Manager (0% CPU • 1,5% RAM • 0% GPU • Rất thấp):</b><br><br>
-  <img width="561" alt="Thông số Task Manager Gar Live Wallpaper" src="DÁN_LINK_ẢNH_TASK_MANAGER_VÀO_ĐÂY" />
+ <img width="561" height="34" alt="image" src="https://github.com/user-attachments/assets/6c52371e-e34c-4a99-8704-ae3d9bba4c83" />
+
 </p>
 
 
