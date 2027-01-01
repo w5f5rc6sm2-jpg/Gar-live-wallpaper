@@ -35,12 +35,7 @@
 * **Tùy chỉnh linh hoạt:** Chỉnh tốc độ chuyển động (`0.2x – 3.0x`) và giới hạn **FPS (15 / 30 / 60)** theo cấu hình máy.
 * **Chạy ngầm gọn nhẹ (System Tray):** Bấm nút `X` để ẩn cửa sổ xuống khay hệ thống ở góc phải thanh Taskbar mà hình nền vẫn chạy mượt mà.
 
-## 📥 Tải về và sử dụng
 
-1. Truy cập mục **[Releases](https://github.com)** ở cột bên phải.
-2. Tải về file **`gar live wallpaper.exe`** trong phiên bản mới nhất (`v2.0.0 Stable`).
-3. Mở file `.exe` để chạy trực tiếp (không cần cài đặt thêm môi trường).
-4. Bấm nút **`X`** để thu nhỏ xuống khay hệ thống; chuột phải vào biểu tượng ở khay hệ thống để mở lại bảng điều khiển hoặc thoát hoàn toàn.
 
 ## 🛠️ Công nghệ sử dụng
 
