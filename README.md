@@ -2,7 +2,7 @@
 
 Ứng dụng hình nền động siêu nhẹ, tối ưu tài nguyên dành cho **Windows 10 / Windows 11/ Linux / MacOS 12 (Monterey) trở lên  **
 
-#hình Ảnh
+# hình Ảnh
 <img width="1365" height="759" alt="Ảnh chụp màn hình 2027-01-01 084339" src="https://github.com/user-attachments/assets/f71131e9-0a85-44ee-b974-c5df789f8378" />
 
 
