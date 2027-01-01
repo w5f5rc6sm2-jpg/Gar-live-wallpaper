@@ -1,0 +1,75 @@
+name: Auto Build & Release
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'code.py'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: 1. Build Windows (.exe)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pywebview pyinstaller pystray pillow
+      - run: pyinstaller --onefile --windowed --name "Gar-App-Windows" code.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: dist/Gar-App-Windows.exe
+
+  build-linux:
+    name: 2. Build Linux
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pywebview pyinstaller pystray pillow
+      - run: pyinstaller --onefile --windowed --name "Gar-App-Linux" code.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-build
+          path: dist/Gar-App-Linux
+
+  build-macos:
+    name: 3. Build macOS (.zip)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install pywebview pyinstaller pystray pillow
+      - run: pyinstaller --onefile --windowed --name "Gar-App-macOS" code.py
+      - run: cd dist && zip -r Gar-App-macOS.zip "Gar-App-macOS.app"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-build
+          path: dist/Gar-App-macOS.zip
+
+  publish-release:
+    name: 4. Đính kèm vào Releases
+    needs: [build-windows, build-linux, build-macos]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: Upload to Latest Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: stable-latest
+          name: Bản Stable Mới Nhất (Tự động cập nhật)
+          files: |
+            artifacts/windows-build/*
+            artifacts/linux-build/*
+            artifacts/macos-build/*
