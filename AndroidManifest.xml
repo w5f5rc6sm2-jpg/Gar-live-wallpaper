@@ -1,0 +1,25 @@
+<uses-feature android:name="android.software.live_wallpaper" android:required="true" />
+
+<application android:label="Gar Live Wallpaper" ...>
+    <!-- Màn hình chính để chọn hiệu ứng & bấm nút Áp dụng -->
+    <activity android:name=".MainActivity" android:exported="true">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+    </activity>
+
+    <!-- Dịch vụ chạy ngầm hình nền động -->
+    <service
+        android:name=".GarWallpaperService"
+        android:label="Gar Live Wallpaper"
+        android:permission="android.permission.BIND_WALLPAPER"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.service.wallpaper.WallpaperService" />
+        </intent-filter>
+        <meta-data
+            android:name="android.service.wallpaper"
+            android:resource="@xml/wallpaper" />
+    </service>
+</application>
