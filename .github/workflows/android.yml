@@ -1,104 +1,312 @@
-name: Build Gar Live Wallpaper APK
+package com.garnold.garlivewallpaper;
 
-on:
-  push:
-    branches: [ "main" ]
-  workflow_dispatch:
+import android.app.Activity;
+import android.app.WallpaperManager;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
+import android.service.wallpaper.WallpaperService;
+import android.view.Gravity;
+import android.view.SurfaceHolder;
+import android.view.View;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.LinearLayout;
+import android.widget.ScrollView;
+import android.widget.SeekBar;
+import android.widget.Spinner;
+import android.widget.TextView;
 
-jobs:
-  build-apk:
-    runs-on: ubuntu-latest
+public class GarApp {
 
-    steps:
-      - name: Tải mã nguồn
-        uses: actions/checkout@v4
+    private static final int PICK_MEDIA_CODE = 2027;
 
-      - name: Cài đặt Java 17
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'temurin'
-          java-version: '17'
+    // 1. BỘ TẠO GIAO DIỆN HTML/CANVAS & VIDEO ĐA HIỆU ỨNG
+    public static String buildWallpaperHtml(int mode, float speed, String mediaUri) {
+        if (mode == 8 && mediaUri != null && !mediaUri.isEmpty()) {
+            boolean isVideo = mediaUri.endsWith(".mp4") || mediaUri.endsWith(".webm") || mediaUri.contains("video");
+            String mediaTag = isVideo
+                ? "<video src='" + mediaUri + "' autoplay loop muted playsinline style='width:100vw;height:100vh;object-fit:cover;'></video>"
+                : "<img src='" + mediaUri + "' style='width:100vw;height:100vh;object-fit:cover;'/>";
+            return "<!doctype html><html><body style='margin:0;background:#000;overflow:hidden;'>"
+                + mediaTag + "</body></html>";
+        }
 
-      - name: Tự động dựng cấu trúc dự án & Gradle
-        run: |
-          mkdir -p app/src/main/java/com/garnold/garlivewallpaper
-          mkdir -p app/src/main/res/xml
-          mkdir -p app/src/main/assets
+        return "<!doctype html><html><body style='margin:0;background:#090d16;overflow:hidden;'>"
+            + "<canvas id='c'></canvas><script>"
+            + "const c=document.getElementById('c'),x=c.getContext('2d');"
+            + "let w=c.width=innerWidth,h=c.height=innerHeight,mode=" + mode + ",spd=" + speed + ",t=0;"
+            + "window.onresize=()=>{w=c.width=innerWidth;h=c.height=innerHeight;};"
+            + "let pts=Array.from({length:85},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.2+0.8,vx:(Math.random()-0.5)*1.2,vy:Math.random()*1.6+0.4}));"
+            + "let cols=Math.floor(w/16),drops=Array(cols).fill(1);"
+            + "function draw(){"
+            + "  t+=0.025*spd;"
+            + "  if(mode===0){" // 0: Vũ trụ
+            + "    x.fillStyle='rgba(9,13,22,0.28)';x.fillRect(0,0,w,h);x.fillStyle='#60a5fa';"
+            + "    pts.forEach(s=>{s.y-=s.vy*spd;if(s.y<0)s.y=h;x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fill();});"
+            + "  }else if(mode===1){" // 1: Ma trận
+            + "    x.fillStyle='rgba(0,0,0,0.09)';x.fillRect(0,0,w,h);x.fillStyle='#22c55e';x.font='15px monospace';"
+            + "    drops.forEach((y,i)=>{x.fillText(Math.random()>0.5?'1':'0',i*16,y*16);if(y*16>h&&Math.random()>0.97)drops[i]=0;drops[i]+=spd;});"
+            + "  }else if(mode===2){" // 2: Sóng cực quang
+            + "    x.fillStyle='#090d16';x.fillRect(0,0,w,h);"
+            + "    for(let k=0;k<4;k++){x.beginPath();x.strokeStyle=['#3b82f6','#06b6d4','#8b5cf6','#ec4899'][k];x.lineWidth=2.5;"
+            + "    for(let i=0;i<w;i+=12){let y=h/2+Math.sin(i*0.008+t+k)*70;i===0?x.moveTo(i,y):x.lineTo(i,y);}x.stroke();}"
+            + "  }else if(mode===3){" // 3: Đom đóm
+            + "    x.fillStyle='rgba(8,18,14,0.25)';x.fillRect(0,0,w,h);x.fillStyle='#fde047';"
+            + "    pts.forEach(s=>{s.x+=s.vx*spd;s.y-=s.vy*0.5*spd;if(s.x<0)s.x=w;if(s.x>w)s.x=0;if(s.y<0)s.y=h;x.beginPath();x.arc(s.x,s.y,s.r+0.5,0,Math.PI*2);x.fill();});"
+            + "  }else if(mode===4){" // 4: Mưa đêm
+            + "    x.fillStyle='rgba(10,15,28,0.35)';x.fillRect(0,0,w,h);x.strokeStyle='#38bdf8';x.lineWidth=1.5;"
+            + "    pts.forEach(s=>{s.y+=s.vy*6*spd;if(s.y>h)s.y=0;x.beginPath();x.moveTo(s.x,s.y);x.lineTo(s.x-2,s.y+14);x.stroke();});"
+            + "  }else if(mode===5){" // 5: Lưới Neon
+            + "    x.fillStyle='#0b0618';x.fillRect(0,0,w,h);x.strokeStyle='#a855f7';x.lineWidth=1;"
+            + "    let step=40,off=(t*30)%step;"
+            + "    for(let i=0;i<w;i+=step){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke();}"
+            + "    for(let j=off;j<h;j+=step){x.beginPath();x.moveTo(0,j);x.lineTo(w,j);x.stroke();}"
+            + "  }else if(mode===6){" // 6: Tuyết rơi
+            + "    x.fillStyle='rgba(12,19,34,0.3)';x.fillRect(0,0,w,h);x.fillStyle='#f8fafc';"
+            + "    pts.forEach(s=>{s.y+=s.vy*0.9*spd;s.x+=Math.sin(t+s.y*0.01)*0.6;if(s.y>h)s.y=0;x.beginPath();x.arc(s.x,s.y,s.r+1,0,Math.PI*2);x.fill();});"
+            + "  }else{" // 7: Đồng hồ số tối giản
+            + "    x.fillStyle='#090d16';x.fillRect(0,0,w,h);let d=new Date();"
+            + "    let str=d.toTimeString().split(' ')[0];"
+            + "    x.fillStyle='#38bdf8';x.font='bold 46px monospace';x.textAlign='center';"
+            + "    x.fillText(str,w/2,h/2);x.fillStyle='#94a3b8';x.font='16px sans-serif';"
+            + "    x.fillText(d.toLocaleDateString('vi-VN'),w/2,h/2+36);"
+            + "  }"
+            + "  requestAnimationFrame(draw);"
+            + "}draw();</script></body></html>";
+    }
 
-          [ -f AndroidManifest.xml ] && mv AndroidManifest.xml app/src/main/
-          [ -f GarWallpaperService.java ] && mv GarWallpaperService.java app/src/main/java/com/garnold/garlivewallpaper/
-          [ -f MainActivity.java ] && mv MainActivity.java app/src/main/java/com/garnold/garlivewallpaper/
+    // 2. CÔNG CỤ ĐIỀU KHIỂN & XEM TRƯỚC TRỰC TIẾP
+    public static class ControlActivity extends Activity {
+        private WebView previewWeb;
+        private SharedPreferences prefs;
 
-          cat << 'EOF' > app/src/main/res/xml/wallpaper.xml
-          <?xml version="1.0" encoding="utf-8"?>
-          <wallpaper xmlns:android="http://android.com" />
-          EOF
+        @Override
+        protected void onCreate(Bundle savedInstanceState) {
+            super.onCreate(savedInstanceState);
+            prefs = getSharedPreferences("gar_cfg", MODE_PRIVATE);
 
-          if [ ! -f app/src/main/assets/wallpaper.html ]; then
-            cat << 'EOF' > app/src/main/assets/wallpaper.html
-          <!doctype html>
-          <html><body style="margin:0;background:#090d16;overflow:hidden;">
-          <canvas id="c"></canvas>
-          <script>
-          const c=document.getElementById('c'),x=c.getContext('2d');
-          c.width=innerWidth;c.height=innerHeight;
-          let p=Array.from({length:80},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+1,v:Math.random()*1+0.3}));
-          function draw(){
-            x.fillStyle='rgba(9,13,22,0.25)';x.fillRect(0,0,c.width,c.height);
-            x.fillStyle='#60a5fa';
-            p.forEach(s=>{s.y-=s.v;if(s.y<0)s.y=c.height;x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fill();});
-            requestAnimationFrame(draw);
-          }
-          draw();
-          </script></body></html>
-          EOF
-          fi
+            ScrollView scroll = new ScrollView(this);
+            scroll.setBackgroundColor(Color.parseColor("#0f172a"));
 
-          cat << 'EOF' > settings.gradle
-          pluginManagement {
-              repositories { google(); mavenCentral(); gradlePluginPortal() }
-          }
-          dependencyResolutionManagement {
-              repositories { google(); mavenCentral() }
-          }
-          rootProject.name = "GarLiveWallpaper"
-          include ':app'
-          EOF
+            LinearLayout root = new LinearLayout(this);
+            root.setOrientation(LinearLayout.VERTICAL);
+            root.setPadding(48, 64, 48, 64);
+            root.setGravity(Gravity.CENTER_HORIZONTAL);
+            scroll.addView(root);
 
-          cat << 'EOF' > build.gradle
-          plugins {
-              id 'com.android.application' version '8.2.2' apply false
-          }
-          EOF
+            TextView title = new TextView(this);
+            title.setText("Gar Live Wallpaper v2.0");
+            title.setTextColor(Color.WHITE);
+            title.setTextSize(24);
+            root.addView(title);
 
-          cat << 'EOF' > app/build.gradle
-          plugins { id 'com.android.application' }
-          android {
-              namespace 'com.garnold.garlivewallpaper'
-              compileSdk 34
-              defaultConfig {
-                  applicationId "com.garnold.garlivewallpaper"
-                  minSdk 24
-                  targetSdk 34
-                  versionCode 1
-                  versionName "2.0.0"
-              }
-              compileOptions {
-                  sourceCompatibility JavaVersion.VERSION_17
-                  targetCompatibility JavaVersion.VERSION_17
-              }
-          }
-          EOF
+            TextView sub = new TextView(this);
+            sub.setText("Siêu nhẹ • Mã nguồn mở MIT • Tự dừng 0% CPU/GPU");
+            sub.setTextColor(Color.parseColor("#94a3b8"));
+            sub.setTextSize(13);
+            sub.setPadding(0, 8, 0, 32);
+            root.addView(sub);
 
-          gradle wrapper --gradle-version 8.5
+            // Khung xem trước hiệu ứng trực tiếp
+            previewWeb = new WebView(this);
+            previewWeb.getSettings().setJavaScriptEnabled(true);
+            previewWeb.getSettings().setAllowFileAccess(true);
+            LinearLayout.LayoutParams webLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 420);
+            webLp.setMargins(0, 0, 0, 32);
+            previewWeb.setLayoutParams(webLp);
+            root.addView(previewWeb);
 
-      - name: Biên dịch file APK
-        run: |
-          chmod +x gradlew
-          ./gradlew assembleDebug
+            // Chọn chế độ hiệu ứng
+            root.addView(makeLabel("1. Chọn hiệu ứng hình nền:"));
+            Spinner spMode = new Spinner(this);
+            String[] modes = {
+                "Vũ trụ (Space)", "Ma trận (Matrix)", "Sóng cực quang (Waves)",
+                "Đom đóm đêm (Fireflies)", "Mưa rơi (Rain)", "Lưới Neon (Cyber Grid)",
+                "Tuyết rơi (Snow)", "Đồng hồ số (Digital Clock)", "Tệp Video / Ảnh từ máy"
+            };
+            spMode.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, modes));
+            spMode.setSelection(prefs.getInt("mode", 0));
+            spMode.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                public void onItemSelected(AdapterView<?> p, View v, int pos, long id) {
+                    prefs.edit().putInt("mode", pos).apply();
+                    refreshPreview();
+                }
+                public void onNothingSelected(AdapterView<?> p) {}
+            });
+            root.addView(spMode);
 
-      - name: Đóng gói file APK để tải về
-        uses: actions/upload-artifact@v4
-        with:
-          name: Gar-Live-Wallpaper-Android
-          path: app/build/outputs/apk/debug/app-debug.apk
+            // Nút chọn Video/Ảnh từ điện thoại
+            Button btnPick = new Button(this);
+            btnPick.setText("CHỌN VIDEO (.MP4) / GIF / ẢNH TỪ MÁY");
+            btnPick.setBackgroundColor(Color.parseColor("#1e293b"));
+            btnPick.setTextColor(Color.parseColor("#38bdf8"));
+            LinearLayout.LayoutParams pickLp = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            pickLp.setMargins(0, 16, 0, 24);
+            btnPick.setLayoutParams(pickLp);
+            btnPick.setOnClickListener(v -> {
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("*/*");
+                intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"video/*", "image/*"});
+                startActivityForResult(intent, PICK_MEDIA_CODE);
+            });
+            root.addView(btnPick);
+
+            // Thanh chỉnh tốc độ hiệu ứng
+            TextView lblSpeed = makeLabel("2. Tốc độ chuyển động: " + prefs.getFloat("speed", 1.0f) + "x");
+            root.addView(lblSpeed);
+            SeekBar sbSpeed = new SeekBar(this);
+            sbSpeed.setMax(15);
+            sbSpeed.setProgress((int) ((prefs.getFloat("speed", 1.0f) - 0.5f) * 10));
+            sbSpeed.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+                public void onProgressChanged(SeekBar s, int progress, boolean fromUser) {
+                    float spd = 0.5f + (progress / 10.0f);
+                    lblSpeed.setText("2. Tốc độ chuyển động: " + String.format("%.1f", spd) + "x");
+                    prefs.edit().putFloat("speed", spd).apply();
+                    refreshPreview();
+                }
+                public void onStartTrackingTouch(SeekBar s) {}
+                public void onStopTrackingTouch(SeekBar s) {}
+});
+root.addView(sbSpeed);
+// Chọn giới hạn FPS tiết kiệm pin
+root.addView(makeLabel("\n3. Giới hạn FPS (Tiết kiệm pin):"));
+Spinner spFps = new Spinner(this);
+String[] fpsList = {"15 FPS (Siêu tiết kiệm pin)", "30 FPS (Cân bằng mượt)", "60 FPS (Tối đa)"};
+int[] fpsDelays = {66, 33, 16};
+spFps.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, fpsList));
+spFps.setSelection(prefs.getInt("fps_idx", 1));
+spFps.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+public void onItemSelected(AdapterView p) {}
+});
+root.addView(spFps);
+// Nút áp dụng hình nền động ra màn hình chính
+Button btnApply = new Button(this);
+btnApply.setText("ĐẶT LÀM HÌNH NỀN ĐỘNG");
+btnApply.setBackgroundColor(Color.parseColor("#2563eb"));
+btnApply.setTextColor(Color.WHITE);
+LinearLayout.LayoutParams applyLp = new LinearLayout.LayoutParams(
+LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+applyLp.setMargins(0, 48, 0, 0);
+btnApply.setLayoutParams(applyLp);
+btnApply.setOnClickListener(v -> {
+Intent intent = new Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER);
+intent.putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT,
+new ComponentName(this, EngineService.class));
+startActivity(intent);
+});
+root.addView(btnApply);
+setContentView(scroll);
+refreshPreview();
+}
+private TextView makeLabel(String text) {
+TextView tv = new TextView(this);
+tv.setText(text);
+tv.setTextColor(Color.parseColor("#e2e8f0"));
+tv.setTextSize(14);
+tv.setPadding(0, 12, 0, 8);
+return tv;
+}
+private void refreshPreview() {
+int mode = prefs.getInt("mode", 0);
+float spd = prefs.getFloat("speed", 1.0f);
+String uri = prefs.getString("media_uri", "");
+previewWeb.loadDataWithBaseURL(null, buildWallpaperHtml(mode, spd, uri), "text/html", "UTF-8", null);
+}
+@Override
+protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+super.onActivityResult(requestCode, resultCode, data);
+if (requestCode == PICK_MEDIA_CODE && resultCode == RESULT_OK && data != null) {
+Uri uri = data.getData();
+if (uri != null) {
+getContentResolver().takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+prefs.edit().putString("media_uri", uri.toString()).putInt("mode", 8).apply();
+refreshPreview();
+}
+}
+}
+}
+// 3. TRÁI TIM CHẠY NGẦM HÌNH NỀN ĐỘNG (TỰ ĐÓNG BĂNG KHI ẨN MÀN HÌNH CHÍNH)
+public static class EngineService extends WallpaperService {
+@Override
+public Engine onCreateEngine() {
+return new GarEngine();
+}
+private class GarEngine extends Engine {
+private WebView webView;
+private final Handler handler = new Handler(Looper.getMainLooper());
+private boolean visible = true;
+private int lastMode = -1;
+private float lastSpeed = -1f;
+private String lastUri = "";
+private final Runnable renderLoop = new Runnable() {
+@Override
+public void run() {
+SharedPreferences prefs = getSharedPreferences("gar_cfg", Context.MODE_PRIVATE);
+int mode = prefs.getInt("mode", 0);
+float spd = prefs.getFloat("speed", 1.0f);
+String uri = prefs.getString("media_uri", "");
+int delay = prefs.getInt("delay", 33);
+if (webView != null && (mode != lastMode || spd != lastSpeed || !uri.equals(lastUri))) {
+lastMode = mode;
+lastSpeed = spd;
+lastUri = uri;
+webView.loadDataWithBaseURL(null, buildWallpaperHtml(mode, spd, uri), "text/html", "UTF-8", null);
+}
+SurfaceHolder holder = getSurfaceHolder();
+Canvas canvas = null;
+try {
+canvas = holder.lockCanvas();
+if (canvas != null && webView != null) {
+webView.layout(0, 0, canvas.getWidth(), canvas.getHeight());
+webView.draw(canvas);
+}
+} finally {
+if (canvas != null) holder.unlockCanvasAndPost(canvas);
+}
+if (visible) handler.postDelayed(this, delay);
+}
+};
+@Override
+public void onCreate(SurfaceHolder surfaceHolder) {
+super.onCreate(surfaceHolder);
+webView = new WebView(EngineService.this);
+WebSettings s = webView.getSettings();
+s.setJavaScriptEnabled(true);
+s.setAllowFileAccess(true);
+s.setMediaPlaybackRequiresUserGesture(false);
+}
+@Override
+public void onVisibilityChanged(boolean visible) {
+this.visible = visible;
+handler.removeCallbacks(renderLoop);
+if (visible) {
+if (webView != null) webView.onResume();
+handler.post(renderLoop);
+} else {
+if (webView != null) webView.onPause();
+}
+}
+@Override
+public void onSurfaceDestroyed(SurfaceHolder holder) {
+super.onSurfaceDestroyed(holder);
+visible = false;
+handler.removeCallbacks(renderLoop);
+if (webView != null) webView.destroy();
+}
+}
+}
+}
