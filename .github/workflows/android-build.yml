@@ -1,0 +1,111 @@
+name: Build Gar Live Wallpaper APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Tải mã nguồn
+        uses: actions/checkout@v4
+
+      - name: Cài đặt Java 17 & Android SDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Thiết lập Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Tự động dựng cấu trúc dự án & Gradle
+        run: |
+          mkdir -p app/src/main/java/com/garnold/garlivewallpaper
+          mkdir -p app/src/main/res/xml
+          mkdir -p app/src/main/assets
+
+          # Di chuyển các tệp bro đã tạo vào đúng thư mục chuẩn Android
+          [ -f AndroidManifest.xml ] && mv AndroidManifest.xml app/src/main/
+          [ -f GarWallpaperService.java ] && mv GarWallpaperService.java app/src/main/java/com/garnold/garlivewallpaper/
+          [ -f MainActivity.java ] && mv MainActivity.java app/src/main/java/com/garnold/garlivewallpaper/
+
+          # Tạo tệp khai báo wallpaper.xml
+          cat << 'EOF' > app/src/main/res/xml/wallpaper.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <wallpaper xmlns:android="http://android.com" />
+          EOF
+
+          # Tạo tệp giao diện nền mặc định nếu chưa có
+          if [ ! -f app/src/main/assets/wallpaper.html ]; then
+            cat << 'EOF' > app/src/main/assets/wallpaper.html
+          <!doctype html>
+          <html><body style="margin:0;background:#090d16;overflow:hidden;">
+          <canvas id="c"></canvas>
+          <script>
+          const c=document.getElementById('c'),x=c.getContext('2d');
+          c.width=innerWidth;c.height=innerHeight;
+          let p=Array.from({length:80},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2+1,v:Math.random()*1+0.3}));
+          function draw(){
+            x.fillStyle='rgba(9,13,22,0.25)';x.fillRect(0,0,c.width,c.height);
+            x.fillStyle='#60a5fa';
+            p.forEach(s=>{s.y-=s.v;if(s.y<0)s.y=c.height;x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fill();});
+            requestAnimationFrame(draw);
+          }
+          draw();
+          </script></body></html>
+          EOF
+          fi
+
+          # Tạo cấu hình Gradle tối giản để biên dịch APK
+          cat << 'EOF' > settings.gradle
+          pluginManagement {
+              repositories { google(); mavenCentral(); gradlePluginPortal() }
+          }
+          dependencyResolutionManagement {
+              repositories { google(); mavenCentral() }
+          }
+          rootProject.name = "GarLiveWallpaper"
+          include ':app'
+          EOF
+
+          cat << 'EOF' > build.gradle
+          plugins {
+              id 'com.android.application' version '8.2.2' apply false
+          }
+          EOF
+
+          cat << 'EOF' > app/build.gradle
+          plugins { id 'com.android.application' }
+          android {
+              namespace 'com.garnold.garlivewallpaper'
+              compileSdk 34
+              defaultConfig {
+                  applicationId "com.garnold.garlivewallpaper"
+                  minSdk 24
+                  targetSdk 34
+                  versionCode 1
+                  versionName "2.0.0"
+              }
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+          }
+          EOF
+
+          gradle wrapper --gradle-version 8.5
+
+      - name: Biên dịch file APK
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Đóng gói file APK để tải về
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gar-Live-Wallpaper-Android
+          path: app/build/outputs/apk/debug/app-debug.apk
