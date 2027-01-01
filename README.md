@@ -2,11 +2,16 @@
 
 Ứng dụng hình nền động siêu nhẹ, tối ưu tài nguyên dành cho **Windows 10 / Windows 11/ Linux / MacOS 12 (Monterey) trở lên  **
 
-# hình Ảnh
+ ## 📸 Giao diện & Hiệu năng thực tế
 
-*<img width="1365" height="759" alt="Ảnh chụp màn hình 2027-01-01 084339" src="https://github.com/user-attachments/assets/f71131e9-0a85-44ee-b974-c5df789f8378" />
+<p align="center">
+  <img width="800" alt="Giao diện Gar Live Wallpaper" src="https://github.com/user-attachments/assets/f71131e9-0a85-44ee-b974-c5df789f8378" />
+</p>
 
-*<img width="561" height="34" alt="image" src="https://github.com/user-attachments/assets/55b411cb-edc6-4d67-a32e-6abef3b81b08" />
+<p align="center">
+  <b>Mức tiêu thụ tài nguyên thực tế trên Task Manager (0% CPU • 1,5% RAM • 0% GPU • Rất thấp):</b><br><br>
+  <img width="561" alt="Thông số Task Manager Gar Live Wallpaper" src="https://github.com/user-attachments/assets/55b411cb-edc6-4d67-a32e-6abef3b81b08" />
+</p>
 
 ## ✨ Tính năng nổi bật
 * **Siêu tiết kiệm tài nguyên:** Tiêu thụ gần như **0% CPU/GPU** khi chạy nền, ít tốn RAM.
