@@ -82,16 +82,12 @@
 </div>
 
 <script>
-    // Cấu hình tên user, repo và tên file chuẩn trong mục Releases (latest)
-    const user = "w5f5rc6sm2-jpg";
-    const repo = "Gar-live-wallpaper";
-    const baseUrl = `https://github.com{user}/${repo}/releases/latest/download`;
+    const baseUrl = "https://github.com";
 
-    // Đổi đúng tên 3 file bạn upload lên mục Releases của GitHub tại đây:
     const files = {
-        win: `${baseUrl}/Gar-Live-Wallpaper-Windows.exe`,
-        mac: `${baseUrl}/Gar-Live-Wallpaper-macOS.dmg`,
-        linux: `${baseUrl}/Gar-Live-Wallpaper-Linux.zip`
+        win: baseUrl + "/Gar-Live-Wallpaper-Windows.exe",
+        mac: baseUrl + "/Gar-Live-Wallpaper-macOS.dmg",
+        linux: baseUrl + "/Gar-Live-Wallpaper-Linux.zip"
     };
 
     document.getElementById("link-win").href = files.win;
