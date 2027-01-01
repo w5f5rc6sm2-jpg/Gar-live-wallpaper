@@ -3,8 +3,9 @@
 Ứng dụng hình nền động siêu nhẹ, tối ưu tài nguyên dành cho **Windows 10 / Windows 11/ Linux / MacOS 12 (Monterey) trở lên  **
 
 # hình Ảnh
-<img width="1365" height="759" alt="Ảnh chụp màn hình 2027-01-01 084339" src="https://github.com/user-attachments/assets/f71131e9-0a85-44ee-b974-c5df789f8378" />
-<img width="561" height="34" alt="image" src="https://github.com/user-attachments/assets/55b411cb-edc6-4d67-a32e-6abef3b81b08" />
+*<img width="1365" height="759" alt="Ảnh chụp màn hình 2027-01-01 084339" src="https://github.com/user-attachments/assets/f71131e9-0a85-44ee-b974-c5df789f8378" />
+*<img width="561" height="34" alt="image" src="https://github.com/user-attachments/assets/55b411cb-edc6-4d67-a32e-6abef3b81b08" />
+
 ## ✨ Tính năng nổi bật
 * **Siêu tiết kiệm tài nguyên:** Tiêu thụ gần như **0% CPU/GPU** khi chạy nền, ít tốn RAM.
 * **Tự động tạm dừng thông minh:** Tự động dừng hiệu ứng khi bạn mở game hoặc ứng dụng toàn màn hình để không gây giật lag.
