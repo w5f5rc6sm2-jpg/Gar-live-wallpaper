@@ -65,3 +65,25 @@ Nếu máy của bạn có cấu hình khiêm tốn hoặc cảm thấy hình n�
 * [x] **Linux (`.AppImage`):** Hỗ trợ môi trường X11/Wayland bằng WebKit2GTK.
 * [ ] **Android (`.apk`):** Chuyển đổi lõi hiệu ứng Canvas sang `WallpaperService` nhẹ cho điện thoại.
 * [ ] **iOS (`.ipa`):** Phiên bản chế độ màn hình chờ / xuất Live Wallpaper.
+## 📥 Tải về và sử dụng
+
+Truy cập mục **Releases** ở cột bên phải trang này để tải phiên bản **Stable** mới nhất tương ứng với hệ điều hành của bạn:
+
+### 🪟 Windows 10 / Windows 11
+1. Tải về file **`gar live wallpaper.exe`** trong bản phát hành mới nhất (`v2.0.0 Stable`).
+2. Mở trực tiếp file `.exe` để sử dụng ngay (không cần cài đặt thêm môi trường).
+3. Bấm nút **X** để thu nhỏ bảng điều khiển xuống khay hệ thống (System Tray) ở góc phải Taskbar; chuột phải vào biểu tượng ở khay để mở lại hoặc thoát hoàn toàn.
+
+### 🐧 Linux (Ubuntu / Debian / Mint...)
+1. Tải về file **`Gar-Live-Wallpaper-Linux`** (hoặc bản `.AppImage` trong mục Releases).
+2. Mở **Terminal** tại thư mục chứa file, cấp quyền thực thi và khởi chạy:
+   ```bash
+   chmod +x Gar-Live-Wallpaper-Linux && ./Gar-Live-Wallpaper-Linux
+   ```
+   *(Nếu máy chưa có sẵn thư viện giao diện cho WebView, cài thêm bằng lệnh: `sudo apt install -y python3-gi gir1.2-gtk-3.0 gir1.2-webkit2-4.1`)*
+
+### 🍎 macOS 12 (Monterey) trở lên
+1. Tải về file nén dành cho **macOS (`.zip` hoặc `.dmg`)** trong mục Releases và giải nén.
+2. Kéo ứng dụng **Gar Live Wallpaper** vào thư mục **Applications** (hoặc mở trực tiếp).
+3. Nếu macOS hiển thị cảnh báo bảo mật từ nhà phát triển bên ngoài, hãy **chuột phải (hoặc giữ Control + bấm chuột)** vào biểu tượng ứng dụng -> chọn **Open** -> bấm **Open** để xác nhận.
+
