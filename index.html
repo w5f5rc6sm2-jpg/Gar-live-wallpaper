@@ -65,12 +65,10 @@
     <h1>Gar Live Wallpaper</h1>
     <p class="desc">Ứng dụng hình nền động nhẹ, mượt mà cho máy tính của bạn.</p>
 
-    <!-- Nút tải chính tự nhận diện hệ điều hành -->
     <a id="primary-download" class="main-btn" href="#" download>
-        📥 Đang nhận diện hệ điều hành...
+        📥 Đang tải liên kết...
     </a>
 
-    <!-- Các phiên bản khác -->
     <div class="other-os">
         <span>Hoặc chọn trực tiếp phiên bản khác:</span>
         <div class="os-links">
@@ -82,12 +80,15 @@
 </div>
 
 <script>
-    const baseUrl = "https://github.com";
+    const domain = "https://github.com";
+    const account = "w5f5rc6sm2-jpg";
+    const repo = "Gar-live-wallpaper";
+    const folder = domain + "/" + account + "/" + repo + "/releases/latest/download/";
 
     const files = {
-        win: baseUrl + "/Gar-Live-Wallpaper-Windows.exe",
-        mac: baseUrl + "/Gar-Live-Wallpaper-macOS.dmg",
-        linux: baseUrl + "/Gar-Live-Wallpaper-Linux.zip"
+        win: folder + "Gar-Live-Wallpaper-Windows.exe",
+        mac: folder + "Gar-Live-Wallpaper-macOS.dmg",
+        linux: folder + "Gar-Live-Wallpaper-Linux.zip"
     };
 
     document.getElementById("link-win").href = files.win;
