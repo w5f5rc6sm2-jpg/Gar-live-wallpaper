@@ -2,6 +2,10 @@
 
 Ứng dụng hình nền động siêu nhẹ, tối ưu tài nguyên dành cho **Windows 10 / Windows 11 / Linux / macOS 12 (Monterey) trở lên**.
 
+# Trang web chính thức
+https://w5f5rc6sm2-jpg.github.io/Gar-live-wallpaper/
+
+
 ## 📸 Giao diện & Hiệu năng thực tế
 
 <p align="center">
