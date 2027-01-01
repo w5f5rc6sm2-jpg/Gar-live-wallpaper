@@ -43,5 +43,4 @@ Nếu máy của bạn có cấu hình khiêm tốn hoặc cảm thấy hình n�
 * [x] **Linux (`.AppImage`):** Hỗ trợ môi trường X11/Wayland bằng WebKit2GTK.
 * [ ] **Android (`.apk`):** Chuyển đổi lõi hiệu ứng Canvas sang `WallpaperService` nhẹ cho điện thoại.
 * [ ] **iOS (`.ipa`):** Phiên bản chế độ màn hình chờ / xuất Live Wallpaper.
-## Trang web chính thức
-``https://w5f5rc6sm2-jpg.github.io/Gar-live-wallpaper/``
+
