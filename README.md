@@ -63,7 +63,7 @@ Nếu máy của bạn có cấu hình khiêm tốn hoặc cảm thấy hình n�
 - [x] **Windows (v2.0.0 Stable):** Chạy ngầm khay hệ thống, khởi động cùng Windows và tối ưu CPU/GPU.
 - [x] **macOS & Linux:** Hỗ trợ môi trường desktop cho macOS 12+ và các bản phân phối Linux.
 - [ ] **Android & iOS:** Đưa hiệu ứng hình nền động sang nền tảng di động.
-- [ ] **Phiên bản v3.0.0 Stable (Dự kiến 01/06/2027):** Nâng cấp tính năng và mở rộng hỗ trợ đa nền tảng.
+- [ ] **Phiên bản v3.0.0 Stable (Dự kiến 01/06/2027):** Nâng cấp tính năng, mở rộng hỗ trợ đa nền tảng và chính thức ngừng trang web tải rời (chuyển toàn bộ sang GitHub Releases).
 - [ ] **Thế hệ K2 (Dự kiến năm 2028):**
   - **Giao diện mới:** Thiết kế lại bảng điều khiển hiện đại, trực quan và mượt mà hơn.
   - **Nâng cao bảo mật:** Tăng cường bảo vệ và kiểm duyệt an toàn khi tải nguồn hình nền từ bên ngoài.
