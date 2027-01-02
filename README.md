@@ -91,7 +91,9 @@ Truy cập mục **Releases** ở cột bên phải trang này để tải phiê
 ### 🍎 macOS 12 (Monterey) trở lên
 1. Tải về file nén dành cho **macOS (`.zip` hoặc `.dmg`)** trong mục Releases và giải nén.
 2. Kéo ứng dụng **Gar Live Wallpaper** vào thư mục **Applications** (hoặc mở trực tiếp).
-3. Nếu macOS hiển thị cảnh báo bảo mật từ nhà phát triển bên ngoài, hãy **chuột phải (hoặc giữ Control + bấm chuột)** vào biểu tượng ứng dụng -> chọn **Open** -> bấm **Open** để xác nhận.
-Nếu thấy app nhẹ và hữu ích cho máy của bạn, hãy bấm ⭐ Star ủng hộ mình nhé!" 
+3. Nếu macOS hiển thị cảnh báo bảo mật từ nhà phát triển bên ngoài, hãy **chuột phải (hoặc giữ Control + bấm chuột)** vào biểu tượng ứng dụng -> chọn **Open** -> bấm **Open** để xác nhận
+### Ủng hộ
+Nếu thấy app nhẹ và hữu ích cho máy của bạn, hãy bấm ⭐ Star ủng hộ mình nhé!"
+ 
 
 
