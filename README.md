@@ -57,7 +57,6 @@ Nếu máy của bạn có cấu hình khiêm tốn hoặc cảm thấy hình n�
 * **Dùng video chuẩn HD / Full HD:** Nếu tự thêm video cá nhân, nên chọn độ phân giải 720p hoặc 1080p (tránh video 2K/4K).
 * **Ẩn cửa sổ điều khiển:** Luôn bấm nút **`X`** để thu nhỏ bảng điều khiển xuống khay hệ thống (System Tray) sau khi chọn xong hình nền nhằm tiết kiệm tối đa RAM.
 
-## 🗺️ Lộ trình phát triển (Roadmap)
 
 ## 🗺 Lộ trình phát triển (Roadmap)
 
