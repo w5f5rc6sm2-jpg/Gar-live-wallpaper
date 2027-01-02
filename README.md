@@ -59,12 +59,19 @@ Nếu máy của bạn có cấu hình khiêm tốn hoặc cảm thấy hình n�
 
 ## 🗺️ Lộ trình phát triển (Roadmap)
 
-* [x] **Windows (`v2.0.0 Stable`):** Hoàn thiện chạy ngầm System Tray, tự khởi động cùng Windows, tối ưu 0% CPU/GPU.
-* [x] **macOS (`.dmg` / `.app`):** Đã nghiên cứu tích hợp lớp hình nền Desktop thông qua Cocoa API (`pyobjc`).
-* [x] **Linux (`.AppImage`):** Hỗ trợ môi trường X11/Wayland bằng WebKit2GTK.
-* [ ] **Android (`.apk`):** Chuyển đổi lõi hiệu ứng Canvas sang `WallpaperService` nhẹ cho điện thoại.
-* [ ] **iOS (`.ipa`):** Phiên bản chế độ màn hình chờ / xuất Live Wallpaper.
-* [ ] **Phiên bản v3.0.0 Stable (Dự kiến 01/06/2027):** Nâng cấp trải nghiệm đa nền tảng và bổ sung các tiện ích tùy chỉnh mới.
+## 🗺 Lộ trình phát triển (Roadmap)
+
+- [x] **Windows (v2.0.0 Stable):** Chạy ngầm khay hệ thống, khởi động cùng Windows và tối ưu CPU/GPU.
+- [x] **macOS & Linux:** Hỗ trợ môi trường desktop cho macOS 12+ và các bản phân phối Linux.
+- [ ] **Android & iOS:** Đưa hiệu ứng hình nền động sang nền tảng di động.
+- [ ] **Phiên bản v3.0.0 Stable (Dự kiến 01/06/2027):** Nâng cấp tính năng và mở rộng hỗ trợ đa nền tảng.
+- [ ] **Thế hệ K2 (Dự kiến năm 2028):**
+  - **Giao diện mới:** Thiết kế lại bảng điều khiển hiện đại, trực quan và mượt mà hơn.
+  - **Nâng cao bảo mật:** Tăng cường bảo vệ và kiểm duyệt an toàn khi tải nguồn hình nền từ bên ngoài.
+  - **Tự động sửa lỗi:** Tự nhận diện và phục hồi lớp nền khi hệ thống gặp sự cố hiển thị.
+  - **Tự động cập nhật (Mặc định TẮT):** Cho phép người dùng chủ động bật/tắt hoặc kiểm tra phiên bản mới thủ công, không chạy ngầm gây nặng máy.
+  - **Báo lỗi nhanh:** Tích hợp nút gửi phản hồi và nhật ký lỗi trực tiếp tới nhà phát triển.
+
 
 ## 📥 Tải về và sử dụng
 
