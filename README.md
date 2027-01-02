@@ -70,13 +70,6 @@ Nếu máy của bạn có cấu hình khiêm tốn hoặc cảm thấy hình n�
   - **Tự động sửa lỗi:** Tự nhận diện và phục hồi lớp nền khi hệ thống gặp sự cố hiển thị.
   - **Tự động cập nhật (Mặc định TẮT):** Cho phép người dùng chủ động bật/tắt hoặc kiểm tra phiên bản mới thủ công, không chạy ngầm gây nặng máy.
   - **Báo lỗi nhanh:** Tích hợp nút gửi phản hồi và nhật ký lỗi trực tiếp tới nhà phát triển.
-- [ ] **Thế hệ K2 (Dự kiến năm 2028):**
-  - **Giao diện mới:** Thiết kế lại bảng điều khiển hiện đại, trực quan và mượt mà hơn.
-  - **Nâng cao bảo mật:** Tăng cường bảo vệ và kiểm duyệt an toàn khi tải nguồn hình nền từ bên ngoài.
-  - **Tự động sửa lỗi:** Tự nhận diện và phục hồi lớp nền khi hệ thống gặp sự cố hiển thị.
-  - **Tự động cập nhật (Mặc định TẮT):** Cho phép người dùng chủ động bật/tắt hoặc kiểm tra phiên bản mới thủ công, không chạy ngầm gây nặng máy.
-  - **Báo lỗi nhanh:** Tích hợp nút gửi phản hồi và nhật ký lỗi trực tiếp tới nhà phát triển.
-
 
 ## 📥 Tải về và sử dụng
 
